@@ -4,7 +4,8 @@ python-fundamentals-toolkit
 A collection of foundational interview functions.
 Standard library only.
 """
-"""Is Even """
+
+"""Is Even"""
 def is_even(n: int) -> bool:
     """
     Return True if n is even, otherwise False.
@@ -38,6 +39,7 @@ def count_vowels(text: str) -> int:
 
     return count
 
+
 """Count Words"""
 
 def count_words(text: str) -> int:
@@ -54,3 +56,28 @@ def count_words(text: str) -> int:
     
     words = text.split()
     return len(words)
+
+
+"""Find largest"""
+
+def find_largest(nums: list[int]) -> int:
+
+    """
+    Find the largest number in a list of integers.
+    """
+
+    if not isinstance(nums, list):
+        raise TypeError("nums must be a list")
+    
+    if len(nums) == 0:
+        raise ValueError("nums must not be empty")
+    
+    largest = None
+
+    for num in nums:
+        if isinstance(num, bool) or not isinstance(num, int):
+            raise TypeError("all items in nums must be ints (bool not allowed)")
+
+        if largest is None or num > largest:
+            largest = num
+    return largest
