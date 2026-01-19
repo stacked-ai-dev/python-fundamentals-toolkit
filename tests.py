@@ -1,4 +1,4 @@
-from toolkit import count_vowels, is_even
+from toolkit import count_vowels, is_even, count_words
 
 
 def test_is_even():
@@ -15,9 +15,18 @@ def test_count_vowels():
     assert count_vowels("") == 0
     assert count_vowels("A quick brown fox") == 5
 
+def test_count_words():
+    assert count_words("hello world") == 2
+    assert count_words("   hello   world   ") == 2
+    assert count_words("") == 0
+    assert count_words("one") == 1
+    assert count_words("one two three") == 3
+
+
 def run_all_tests():
     test_is_even()
     test_count_vowels()
+    test_count_words()
     print("All tests passed.")
 
 if __name__ == "__main__":

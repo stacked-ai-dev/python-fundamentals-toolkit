@@ -37,3 +37,20 @@ def count_vowels(text: str) -> int:
             count += 1
 
     return count
+
+"""Count Words"""
+
+def count_words(text: str) -> int:
+    """
+    Count the number of words in a string.
+    Words are separated by whitespace.
+    """
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    
+    text = text.strip()
+    if not text:
+        return 0
+    
+    words = text.split()
+    return len(words)
