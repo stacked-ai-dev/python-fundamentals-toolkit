@@ -81,3 +81,27 @@ def find_largest(nums: list[int]) -> int:
         if largest is None or num > largest:
             largest = num
     return largest
+
+"""Sum Even Numbers"""
+
+def sum_even_in_range(start: int, end: int) -> int:
+    """
+    Return the sum of all even numbers between start and end (inclusive).
+    
+    Rules:
+    - start and end must be integers (bool not allowed).
+    -start can be greater than end (swap internally).
+    """
+    if isinstance(start, bool) or not isinstance(start, int):
+        raise TypeError("start must be an int (bool is not allowed)")
+    if isinstance(end, bool) or not isinstance(end, int):
+        raise TypeError("end must be an int (bool is not allowed)")
+    
+    if start > end:
+        start, end = end, start
+
+    total = 0
+    for n in range(start, end + 1):
+        if n % 2 ==0:
+            total += n
+    return total

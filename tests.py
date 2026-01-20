@@ -1,4 +1,4 @@
-from toolkit import count_vowels, is_even, count_words, find_largest
+from toolkit import count_vowels, is_even, count_words, find_largest, sum_even_in_range
 
 
 def test_is_even():
@@ -27,6 +27,11 @@ def test_find_largest():
     assert find_largest([-10, -5, -20]) == -5
     assert find_largest([5]) == 5
 
+def test_sum_even_in_range():
+    assert sum_even_in_range(1, 10) == 30   # 2+4+6+8+10
+    assert sum_even_in_range(10, 1) == 30   # order reversed
+    assert sum_even_in_range(2, 2) == 2
+    assert sum_even_in_range(3, 3) == 0
 
 
 def run_all_tests():
@@ -34,6 +39,7 @@ def run_all_tests():
     test_count_vowels()
     test_count_words()
     test_find_largest()
+    test_sum_even_in_range()
     print("All tests passed.")
 
 if __name__ == "__main__":
