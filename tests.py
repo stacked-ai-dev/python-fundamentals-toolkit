@@ -1,4 +1,4 @@
-from toolkit import count_vowels, is_even, count_words, find_largest, sum_even_in_range, word_frequency
+from toolkit import count_vowels, is_even, count_words, find_largest, sum_even_in_range, word_frequency, simple_calculator
 
 
 def test_is_even():
@@ -39,6 +39,13 @@ def test_word_frequency():
     assert word_frequency("Hi, hi!") == {"hi": 2}
     assert word_frequency("a a a b") == {"a": 3, "b": 1}
 
+def test_simple_calculator():
+    assert simple_calculator(2, 3, "+") == 5
+    assert simple_calculator(5, 2, "-") == 3
+    assert simple_calculator(4, 3, "*") == 12
+    assert simple_calculator(10, 2, "/") == 5
+
+
 
 
 def run_all_tests():
@@ -48,6 +55,7 @@ def run_all_tests():
     test_find_largest()
     test_sum_even_in_range()
     test_word_frequency()
+    test_simple_calculator()
     print("All tests passed.")
 
 if __name__ == "__main__":

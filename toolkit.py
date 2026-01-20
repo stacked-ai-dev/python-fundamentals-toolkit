@@ -143,3 +143,41 @@ def word_frequency(text: str) -> dict[str, int]:
         else:
             freq[w] = 1
     return freq
+
+
+"""Simple Calculator"""
+
+def simple_calculator(a: int | float, b: int | float, op: str) -> float:
+    """
+    Perform a simple calculation on two numbers.
+
+    Supported operators:
+    + addition
+    - substraction
+    * multiplication
+    / division
+
+    Rules:
+    - a and b must be numbers (int or float, bool not allowed)
+    - op must be one of: "+", "-", "*", "/"
+    - division by zero is not allowed
+    """
+    if isinstance (a, bool) or not isinstance(a, (int, float)):
+        raise TypeError("a must be a number (int or float, bool not allowed)")
+    if isinstance (b, bool) or not isinstance(b, (int, float)):
+        raise TypeError("b must be a number (int or float, bool not allowed)")
+    if not isinstance(op, str):
+        raise TypeError("op must be a string")
+    
+    if op == "+":
+        return a + b
+    elif op == "-":
+        return a - b
+    elif op == "*":
+        return a * b
+    elif op == "/":
+        if b == 0:
+            raise ValueError("division by zero is not allowed")
+        return a / b
+    else:
+        raise ValueError('op must be one of: "+", "-", "*", "/"')
