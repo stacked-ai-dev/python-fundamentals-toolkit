@@ -105,3 +105,41 @@ def sum_even_in_range(start: int, end: int) -> int:
         if n % 2 ==0:
             total += n
     return total
+
+
+"""Word Frequency"""
+
+import string
+
+def word_frequency(text: str) -> dict[str, int]:
+    """
+    Return a frequency dictionary of words in the given text.
+    
+    Normalisation:
+    - case-insensitive
+    - strips basic punctuation
+
+    Example:
+    "Hi, hi!" -> {"hi": 2}
+    """
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    
+    #lowercase and replace punctuation with spaces
+    cleaned_chars = []
+    for ch in text.lower():
+        if ch in string.punctuation:
+            cleaned_chars.append(" ")
+        else:
+            cleaned_chars.append(ch)
+
+    cleaned = "".join(cleaned_chars)
+    words = cleaned.split()
+
+    freq: dict[str, int] = {}
+    for w in words:
+        if w in freq:
+            freq[w] += 1
+        else:
+            freq[w] = 1
+    return freq
